@@ -27,6 +27,12 @@ a throwaway test key, not the SimpMusic developers' key.
 
 New in this update:
 
+- Updated to upstream SimpMusic 2.7.0. Local playlists shuffle across the whole list, and removing a duplicate removes only the selected copy.
+- Added Replay Mix, settings search, optional animated lyrics, and launcher icon choices. The default icon is still this build’s pixel-art sound wave.
+- The private themes, radio and queue tools, and Listen Together voting carry over.
+
+Earlier updates:
+
 - **Less like this in song menus.** Play a song less often in Radio, cool down its artist for a week,
   or hide the exact version from future radio picks.
 - **Undo queue edits.** Reverse the last applied move or removal, or restore the queue you had before
@@ -35,8 +41,6 @@ New in this update:
   Save the liked songs together as a local playlist.
 - **Vote on room suggestions.** Listen Together guests can vote or withdraw their votes. The host
   sees the counts and chooses which suggestions play.
-
-Earlier updates:
 
 - **See listening stats directly in the queue.** The center shows just the song’s score position.
   The right side shows its recorded plays, with skips and liked status when available.
@@ -957,7 +961,7 @@ Playback:
 ## Source code
 
 SimpMusic is licensed under the GNU General Public License v3.0 (see [LICENSE](LICENSE)).
-[SimpMusic-source-0312c5c.zip](SimpMusic-source-0312c5c.zip) is the complete source code this build was
-made from, including the changes above: the app at commit `0312c5c` and its `core` module at `20e5662`.
+[SimpMusic-source-052393d.zip](SimpMusic-source-052393d.zip) is the complete source code this build was
+made from, including the changes above: the app at commit `052393d` and its `core` module at `baa6ec7`.
 Build it with `./gradlew :androidApp:assembleOptimized` (an unsigned release-type APK, to sign with
 your own key) or `./gradlew :androidApp:assembleDebug` (Android SDK 37.2 and JDK 21 required).
