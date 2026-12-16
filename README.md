@@ -9,7 +9,7 @@ problems with it to them.
 ## Download
 
 **[SimpMusic-dev-listen-together-arm64.apk](https://github.com/fhifkldfkljkdf/simplemusic-builds/raw/main/SimpMusic-dev-listen-together-arm64.apk)**
-(29.7 MB, for 64-bit Android phones)
+(29.6 MB, for 64-bit Android phones)
 
 1. Open the link on your phone. No GitHub account is needed.
 2. Open the downloaded file. The first time, Android asks you to allow installing apps from your browser.
@@ -27,11 +27,16 @@ a throwaway test key, not the SimpMusic developers' key.
 
 New in this update:
 
+- Radio Mix, Quick picks and For you now use your chosen balance of familiar and new songs. Radio keeps the song you started with.
+- A play counts after 30 seconds or half the track, whichever comes first. Brief previews and skips near the end no longer count against a song.
+- The player prepares a backup when the buffer runs low and shows why it chose the current source. Monochrome can require a session, so the player backs off when access is unavailable.
+- Updated to SimpMusic 2.8.0 with custom themes, queue tools and Listen Together voting intact. App usage and crash reporting are off.
+
+Earlier updates:
+
 - Updated to upstream SimpMusic 2.7.0. Local playlists shuffle across the whole list, and removing a duplicate removes only the selected copy.
 - Added Replay Mix, settings search, optional animated lyrics, and launcher icon choices. The default icon is still this build’s pixel-art sound wave.
 - The private themes, radio and queue tools, and Listen Together voting carry over.
-
-Earlier updates:
 
 - **Less like this in song menus.** Play a song less often in Radio, cool down its artist for a week,
   or hide the exact version from future radio picks.
@@ -948,7 +953,8 @@ Radio:
 
 - Radios learn from what you listen to on this phone: songs you just heard are held back, songs you
   usually skip come later, and artists you play a lot come sooner. Turn it off in Settings
-  (**Learn from my listening in radio**). It needs local tracking on.
+  (**Learn from my listening in radio**). With detailed local tracking off, radio can still
+  use library play counts and likes. It only uses skip history when local tracking is on.
 - **Familiar or new songs**: the radio mix slider under Start radio, in a radio's queue, and in
   Settings. Left gives more songs and artists you already know, right gives more you have never heard.
 - **Start radio** on the song that is playing keeps it playing, instead of starting it over.
@@ -961,7 +967,7 @@ Playback:
 ## Source code
 
 SimpMusic is licensed under the GNU General Public License v3.0 (see [LICENSE](LICENSE)).
-[SimpMusic-source-052393d.zip](SimpMusic-source-052393d.zip) is the complete source code this build was
-made from, including the changes above: the app at commit `052393d` and its `core` module at `baa6ec7`.
+[SimpMusic-source-0d21c6b.zip](SimpMusic-source-0d21c6b.zip) is the complete source code this build was
+made from, including the changes above: the app at commit `0d21c6b` and its `core` module at `a642a78`.
 Build it with `./gradlew :androidApp:assembleOptimized` (an unsigned release-type APK, to sign with
 your own key) or `./gradlew :androidApp:assembleDebug` (Android SDK 37.2 and JDK 21 required).
