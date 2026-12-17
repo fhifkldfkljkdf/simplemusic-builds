@@ -27,12 +27,16 @@ a throwaway test key, not the SimpMusic developers' key.
 
 New in this update:
 
+- Improved reliability when opening the app from Android media controls. Going back from Analytics now highlights the visible tab.
+- Previous queue now remembers up to ten queues in the current session. Open Queue history to jump back several steps. Returning to the same playing song keeps its live position.
+- Monochrome now uses its current audio service. Under Settings → Hi-Fi sound, choose Connect Monochrome, play a song on the provider page, complete its check and tap Use playback pass. Reconnect when the temporary pass expires.
+
+Earlier updates:
+
 - Radio Mix, Quick picks and For you now use your chosen balance of familiar and new songs. Radio keeps the song you started with.
 - A play counts after 30 seconds or half the track, whichever comes first. Brief previews and skips near the end no longer count against a song.
 - The player prepares a backup when the buffer runs low and shows why it chose the current source. Monochrome can require a session, so the player backs off when access is unavailable.
 - Updated to SimpMusic 2.8.0 with custom themes, queue tools and Listen Together voting intact. App usage and crash reporting are off.
-
-Earlier updates:
 
 - Updated to upstream SimpMusic 2.7.0. Local playlists shuffle across the whole list, and removing a duplicate removes only the selected copy.
 - Added Replay Mix, settings search, optional animated lyrics, and launcher icon choices. The default icon is still this build’s pixel-art sound wave.
@@ -967,7 +971,7 @@ Playback:
 ## Source code
 
 SimpMusic is licensed under the GNU General Public License v3.0 (see [LICENSE](LICENSE)).
-[SimpMusic-source-0d21c6b.zip](SimpMusic-source-0d21c6b.zip) is the complete source code this build was
-made from, including the changes above: the app at commit `0d21c6b` and its `core` module at `a642a78`.
+[SimpMusic-source-d45e1a3.zip](SimpMusic-source-d45e1a3.zip) is the complete source code this build was
+made from, including the changes above: the app at commit `d45e1a3` and its `core` module at `f5afff2`.
 Build it with `./gradlew :androidApp:assembleOptimized` (an unsigned release-type APK, to sign with
 your own key) or `./gradlew :androidApp:assembleDebug` (Android SDK 37.2 and JDK 21 required).
