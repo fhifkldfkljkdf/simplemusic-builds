@@ -27,6 +27,12 @@ a throwaway test key, not the SimpMusic developers' key.
 
 New in this update:
 
+- Monochrome is now tried as a source even when you are not logged in or verified; the sources sheet only asks for verification if Monochrome's audio host actually requires a playback pass (no account needed).
+- Connecting Monochrome immediately clears stale Monochrome refusals and Audius fallbacks, and selecting Monochrome in the sources sheet now searches Monochrome directly even if another source matched first.
+- Fixed the Android Monochrome WebView so signing in works: allows HTTPS login/OAuth redirects and popups (while keeping playback-pass access restricted to `monochrome.st` / `monochrome.tf`), fixes keyboard and input focus inside the dialog, adds Back navigation, and recovers cleanly if the WebView renderer restarts.
+
+Earlier updates:
+
 - Monochrome now stays active in the sources sheet and clearly says when authentication is required instead of showing "Not found" or "Searching…". Tap the Monochrome row on Android to open the verification view.
 - Improved Monochrome WebView connection on Android: enabled cookies and third-party cookies, allowed media playback during verification, added a loading progress bar, error/reload controls, system bar and keyboard padding, and pass-readiness detection before tapping **Use playback pass**.
 - Hardened Monochrome session handling: clears backoff after successful responses, avoids unnecessary unauthenticated probes, normalizes expiry timestamps, and shows an informational note on Desktop and iOS where browser verification is not yet supported.
