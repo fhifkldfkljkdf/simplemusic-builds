@@ -27,6 +27,12 @@ a throwaway test key, not the SimpMusic developers' key.
 
 New in this update:
 
+- Monochrome now stays active in the sources sheet and clearly says when authentication is required instead of showing "Not found" or "Searching…". Tap the Monochrome row on Android to open the verification view.
+- Improved Monochrome WebView connection on Android: enabled cookies and third-party cookies, allowed media playback during verification, added a loading progress bar, error/reload controls, system bar and keyboard padding, and pass-readiness detection before tapping **Use playback pass**.
+- Hardened Monochrome session handling: clears backoff after successful responses, avoids unnecessary unauthenticated probes, normalizes expiry timestamps, and shows an informational note on Desktop and iOS where browser verification is not yet supported.
+
+Earlier updates:
+
 - Improved reliability when opening the app from Android media controls. Going back from Analytics now highlights the visible tab.
 - Previous queue now remembers up to ten queues in the current session. Open Queue history to jump back several steps. Returning to the same playing song keeps its live position.
 - Monochrome now uses its current audio service. Under Settings → Hi-Fi sound, choose Connect Monochrome, play a song on the provider page, complete its check and tap Use playback pass. Reconnect when the temporary pass expires.
