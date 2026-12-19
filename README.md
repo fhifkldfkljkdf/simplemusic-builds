@@ -27,6 +27,12 @@ a throwaway test key, not the SimpMusic developers' key.
 
 New in this update:
 
+- Monochrome's temporary playback pass is now saved privately on-device (excluded from backups) and restored automatically across app restarts while it is still valid, instead of disconnecting every time the app closes.
+- Once you have authorized Monochrome once, reopening the Monochrome verification WebView after a pass expires automatically reconnects and closes as soon as `monochrome.st` issues a valid pass.
+- Expiry is now tracked globally so the Sources menu updates live and shows when verification is needed again (Monochrome's audio server still requires Cloudflare Turnstile in the visible WebView when a pass actually expires).
+
+Earlier updates:
+
 - Monochrome is now tried as a source even when you are not logged in or verified; the sources sheet only asks for verification if Monochrome's audio host actually requires a playback pass (no account needed).
 - Connecting Monochrome immediately clears stale Monochrome refusals and Audius fallbacks, and selecting Monochrome in the sources sheet now searches Monochrome directly even if another source matched first.
 - Fixed the Android Monochrome WebView so signing in works: allows HTTPS login/OAuth redirects and popups (while keeping playback-pass access restricted to `monochrome.st` / `monochrome.tf`), fixes keyboard and input focus inside the dialog, adds Back navigation, and recovers cleanly if the WebView renderer restarts.
