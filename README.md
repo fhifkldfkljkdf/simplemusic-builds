@@ -27,6 +27,12 @@ a throwaway test key, not the SimpMusic developers' key.
 
 New in this update:
 
+- Fixed Monochrome not finding songs after connecting: tracks now resolve through Monochrome's live `/v2/play` endpoint (with `/default/track` kept as a fallback), accept both raw FLAC and lossless MP4/M4A containers, and merge `topResults` track candidates.
+- Connecting Monochrome now bypasses stale 30-minute SQLite misses and 30-day Audius fallback rows saved before Monochrome was connected, and increases the Monochrome search timeout to 15 seconds.
+- Added renewal and stream-source recognition for resolved Monochrome CDN URLs while keeping `?s=` session grants scoped strictly to `conductor.monochrome.st`.
+
+Earlier updates:
+
 - Monochrome's temporary playback pass is now saved privately on-device (excluded from backups) and restored automatically across app restarts while it is still valid, instead of disconnecting every time the app closes.
 - Once you have authorized Monochrome once, reopening the Monochrome verification WebView after a pass expires automatically reconnects and closes as soon as `monochrome.st` issues a valid pass.
 - Expiry is now tracked globally so the Sources menu updates live and shows when verification is needed again (Monochrome's audio server still requires Cloudflare Turnstile in the visible WebView when a pass actually expires).
