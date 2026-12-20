@@ -27,6 +27,11 @@ a throwaway test key, not the SimpMusic developers' key.
 
 New in this update:
 
+- **Actionable upgrade notifications:** The **Download upgrades** notification no longer stops at `"X queued to upgrade"`. It now follows queued upgrades live as they actually download (`Upgrading downloads (2/5 done)` with the current song, source, target quality, and percentage), clearly explains *when/why* anything is waiting (mobile data / Wi-Fi, connection, download slot, or failed source), lists the upgraded songs + new quality on completion, and adds **Upgrade now** and **Cancel** buttons directly on the notification (plus inline controls in Library → **Downloaded**).
+- **Reliable background upgrades:** Fixed upgrade downloads silently falling back to YouTube when a source omits `Content-Length`, and added a direct `DownloadManager` fallback when Android 12+ restricts background `startService()` calls so upgrades start immediately even if you leave the app.
+
+Earlier updates:
+
 - **Upgrade button in Downloads:** Added an **Upgrade downloads** button (banner with live progress, top bar icon, and multi-select action) right inside the Library → **Downloaded** screen, sharing the same quality-aware upgrade runner and notification status as Settings.
 - **Accurate playback source badge:** Fixed cases where the little source pill above the play/pause button showed the wrong source (for example flashing YouTube while loading Monochrome/Audius/Archive, showing a stale source after Repeat One / precached track transitions, missing `track` ids on newly started songs, or mislabeling Monochrome MP4 lossless downloads as AAC).
 - **Readable controls on white album covers:** Adapted the Apple Music frosted mesh/artwork backdrop scrim and dark-theme Liquid Glass darkening floor to the artwork's luminance, so songs with bright or white backgrounds remain clearly legible without changing dark covers.
@@ -1011,7 +1016,7 @@ Playback:
 ## Source code
 
 SimpMusic is licensed under the GNU General Public License v3.0 (see [LICENSE](LICENSE)).
-[SimpMusic-source-ad10fb2.zip](SimpMusic-source-ad10fb2.zip) is the complete source code this build was
+[SimpMusic-source-21dfe90.zip](SimpMusic-source-21dfe90.zip) is the complete source code this build was
 made from, including the changes above: the app at commit `d45e1a3` and its `core` module at `f5afff2`.
 Build it with `./gradlew :androidApp:assembleOptimized` (an unsigned release-type APK, to sign with
 your own key) or `./gradlew :androidApp:assembleDebug` (Android SDK 37.2 and JDK 21 required).
