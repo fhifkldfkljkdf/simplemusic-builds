@@ -27,6 +27,11 @@ a throwaway test key, not the SimpMusic developers' key.
 
 New in this update:
 
+- **Smarter download upgrades:** Upgrade downloads now inspects each downloaded song's actual quality on disk (codec, bit depth, sample rate, bitrate) and only re-downloads if a strictly higher-quality version is available (e.g. FLAC over lossy, or higher-resolution 24-bit / 96 kHz FLAC over 16-bit / 44.1 kHz). Already-upgraded songs are no longer re-downloaded at the same quality or downgraded.
+- **Upgrade status notifications:** Added a dedicated Android **Download upgrades** status notification showing live scan progress (`checked/total`, percentage, current song, and live counters for upgrading / already best / unchanged) followed by a completion summary notification. The scan now continues in the background even if you leave Settings, and finished download notices now include the audio quality (e.g. `FLAC 24/96`).
+
+Earlier updates:
+
 - Fixed a deadlock introduced in 2.4.100 (`losslessMutex` re-entry in `persistedMiss`) that caused the Sources menu to spin forever and stopped songs from starting playback.
 - Kept persisted Monochrome lookups strictly local and non-blocking; `/v2/play` URLs are resolved lazily when playback or downloads actually open, with automatic fallback to YouTube if renewal fails.
 
