@@ -27,6 +27,11 @@ a throwaway test key, not the SimpMusic developers' key.
 
 New in this update:
 
+- Fixed a deadlock introduced in 2.4.100 (`losslessMutex` re-entry in `persistedMiss`) that caused the Sources menu to spin forever and stopped songs from starting playback.
+- Kept persisted Monochrome lookups strictly local and non-blocking; `/v2/play` URLs are resolved lazily when playback or downloads actually open, with automatic fallback to YouTube if renewal fails.
+
+Earlier updates:
+
 - Fixed Monochrome not finding songs after connecting: tracks now resolve through Monochrome's live `/v2/play` endpoint (with `/default/track` kept as a fallback), accept both raw FLAC and lossless MP4/M4A containers, and merge `topResults` track candidates.
 - Connecting Monochrome now bypasses stale 30-minute SQLite misses and 30-day Audius fallback rows saved before Monochrome was connected, and increases the Monochrome search timeout to 15 seconds.
 - Added renewal and stream-source recognition for resolved Monochrome CDN URLs while keeping `?s=` session grants scoped strictly to `conductor.monochrome.st`.
