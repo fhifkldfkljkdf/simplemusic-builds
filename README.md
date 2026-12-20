@@ -27,6 +27,10 @@ a throwaway test key, not the SimpMusic developers' key.
 
 New in this update:
 
+- **Faster Monochrome verification shortcut:** Opening the visible Monochrome verification dialog from the Sources sheet or Settings while a song is playing now opens directly to that song's search results on `monochrome.st` instead of the blank homepage, so you don't have to type or search for a track before tapping Play and verifying.
+
+Earlier updates:
+
 - **Accurate, per-device learning headphone battery estimation:** Replaced the old 6-hour wall-clock heuristic with a persistent per-device learning model keyed by Bluetooth MAC address — switching between your Momentum 4 (~60h) and earbuds (~5–8h) never mixes drain rates or shows the wrong scale again.
 - **Learns your real battery life accurately:** Isolates continuous active listening sessions (ignoring disconnected/off time and charging-case jumps), uses edge-to-edge tick anchoring so coarse 5%/10% battery steps never cause wild spikes, learns separate drain rates per noise-control mode (ANC / Transparency / Off) across sessions, and smoothly counts down between coarse ticks.
 - **Handover & earbud polish:** Prefers active A2DP/LE Audio outputs over lingering SCO devices when switching headphones, uses the limiting earbud percentage for TWS remaining time, fixes Huawei TWS charging detection when only the empty case is plugged in, and shows earbud percentage alongside remaining time in media notification insights.
@@ -1022,7 +1026,7 @@ Playback:
 ## Source code
 
 SimpMusic is licensed under the GNU General Public License v3.0 (see [LICENSE](LICENSE)).
-[SimpMusic-source-c5b027d.zip](SimpMusic-source-c5b027d.zip) is the complete source code this build was
+[SimpMusic-source-ed936d0.zip](SimpMusic-source-ed936d0.zip) is the complete source code this build was
 made from, including the changes above: the app at commit `d45e1a3` and its `core` module at `f5afff2`.
 Build it with `./gradlew :androidApp:assembleOptimized` (an unsigned release-type APK, to sign with
 your own key) or `./gradlew :androidApp:assembleDebug` (Android SDK 37.2 and JDK 21 required).
