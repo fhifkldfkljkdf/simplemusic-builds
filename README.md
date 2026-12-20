@@ -27,6 +27,12 @@ a throwaway test key, not the SimpMusic developers' key.
 
 New in this update:
 
+- **Accurate, per-device learning headphone battery estimation:** Replaced the old 6-hour wall-clock heuristic with a persistent per-device learning model keyed by Bluetooth MAC address — switching between your Momentum 4 (~60h) and earbuds (~5–8h) never mixes drain rates or shows the wrong scale again.
+- **Learns your real battery life accurately:** Isolates continuous active listening sessions (ignoring disconnected/off time and charging-case jumps), uses edge-to-edge tick anchoring so coarse 5%/10% battery steps never cause wild spikes, learns separate drain rates per noise-control mode (ANC / Transparency / Off) across sessions, and smoothly counts down between coarse ticks.
+- **Handover & earbud polish:** Prefers active A2DP/LE Audio outputs over lingering SCO devices when switching headphones, uses the limiting earbud percentage for TWS remaining time, fixes Huawei TWS charging detection when only the empty case is plugged in, and shows earbud percentage alongside remaining time in media notification insights.
+
+Earlier updates:
+
 - **Actionable upgrade notifications:** The **Download upgrades** notification no longer stops at `"X queued to upgrade"`. It now follows queued upgrades live as they actually download (`Upgrading downloads (2/5 done)` with the current song, source, target quality, and percentage), clearly explains *when/why* anything is waiting (mobile data / Wi-Fi, connection, download slot, or failed source), lists the upgraded songs + new quality on completion, and adds **Upgrade now** and **Cancel** buttons directly on the notification (plus inline controls in Library → **Downloaded**).
 - **Reliable background upgrades:** Fixed upgrade downloads silently falling back to YouTube when a source omits `Content-Length`, and added a direct `DownloadManager` fallback when Android 12+ restricts background `startService()` calls so upgrades start immediately even if you leave the app.
 
@@ -1016,7 +1022,7 @@ Playback:
 ## Source code
 
 SimpMusic is licensed under the GNU General Public License v3.0 (see [LICENSE](LICENSE)).
-[SimpMusic-source-21dfe90.zip](SimpMusic-source-21dfe90.zip) is the complete source code this build was
+[SimpMusic-source-c5b027d.zip](SimpMusic-source-c5b027d.zip) is the complete source code this build was
 made from, including the changes above: the app at commit `d45e1a3` and its `core` module at `f5afff2`.
 Build it with `./gradlew :androidApp:assembleOptimized` (an unsigned release-type APK, to sign with
 your own key) or `./gradlew :androidApp:assembleDebug` (Android SDK 37.2 and JDK 21 required).
