@@ -27,6 +27,12 @@ a throwaway test key, not the SimpMusic developers' key.
 
 New in this update:
 
+- **Official Monochrome Turnstile challenge flow:** Replaced the legacy fullscreen `monochrome.st` WebView and `localStorage` polling with the official mobile session flow: sessions are stored in `session.json` (fresh until 30 minutes before expiry) and refreshed automatically through a compact `300dp × 65dp` `https://monochrome.st/challenge` WebView using `WebViewCompat` (`addDocumentStartJavaScript` + `addWebMessageListener`, restricted to `https://monochrome.st`).
+- **Offscreen-first verification:** Background Turnstile checks stay offscreen while running; a bottom prompt card slides into view only if interaction is required, or offers **Try again** / **Dismiss** if verification fails.
+- **Session-aware stream resolution:** Token exchanges hit `POST https://conductor.monochrome.st/session`, and missing or rejected sessions throw `SessionRequiredException` so playback refreshes the session once before falling back to another source.
+
+Earlier updates:
+
 - **Faster Monochrome verification shortcut:** Opening the visible Monochrome verification dialog from the Sources sheet or Settings while a song is playing now opens directly to that song's search results on `monochrome.st` instead of the blank homepage, so you don't have to type or search for a track before tapping Play and verifying.
 
 Earlier updates:
@@ -1026,7 +1032,7 @@ Playback:
 ## Source code
 
 SimpMusic is licensed under the GNU General Public License v3.0 (see [LICENSE](LICENSE)).
-[SimpMusic-source-ed936d0.zip](SimpMusic-source-ed936d0.zip) is the complete source code this build was
-made from, including the changes above: the app at commit `d45e1a3` and its `core` module at `f5afff2`.
+[SimpMusic-source-85d3319.zip](SimpMusic-source-85d3319.zip) is the complete source code this build was
+made from, including the changes above: the app at commit `85d3319` and its `core` module at `b81927f`.
 Build it with `./gradlew :androidApp:assembleOptimized` (an unsigned release-type APK, to sign with
 your own key) or `./gradlew :androidApp:assembleDebug` (Android SDK 37.2 and JDK 21 required).
