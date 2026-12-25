@@ -27,6 +27,11 @@ a throwaway test key, not the SimpMusic developers' key.
 
 New in this update:
 
+- **Exact official Android Monochrome WebView setup:** Switched `ChallengeHost` back from the isolated `monochrome_challenge` profile (which dropped persistent browser cookies/trust on failure) to the stock default `WebView` at normal `alpha = 1f` moved offscreen while running, matching `monochrome-music/mobile` 1-to-1 with its `window.onTurnstile` + `MonoNative` bridge. Failures remain inline in the Sources sheet and Settings (no blocking popup).
+- **Quiet startup pre-warm:** Added `ensureSession(quiet = true)` (matching official `MainActivity.kt` and `core/src/session.rs`) so Monochrome silently prepares a session on launch when Hi-Fi Monochrome is enabled without showing failure messages or starting the 15-second cooldown if a launch check fails.
+
+Earlier updates:
+
 - **Matched the official Monochrome Turnstile hook:** Replaced the custom `window.turnstile` / `MutationObserver` / poller bridge with the exact `window.onTurnstile` + `MonoNative` hook from `monochrome-music/mobile`, removed `useWideViewPort` / `loadWithOverviewMode` / forced 5s reveal / 12s mid-challenge reload, kept the `300dp × 65dp` WebView in-viewport (`alpha = 0.011f` while running), and added a single 600ms retry on main-frame load errors.
 - **Inline failure status (no blocking overlay):** Removed the separate floating **Monochrome verification failed** card. The Sources sheet stays open on failure and displays the failure message with **Try again** directly on the Monochrome row, leaving all other sources clickable; Settings also shows failures inline.
 - **Isolated WebView profile cleanup:** Runs Turnstile inside its own `monochrome_challenge` WebView profile (when supported) and clears its cookies, WebStorage, and cache (or only `monochrome.st` / `challenges.cloudflare.com` origins as a fallback) after a failed check, without touching YouTube Music, Spotify, or Discord logins.
@@ -1044,7 +1049,7 @@ Playback:
 ## Source code
 
 SimpMusic is licensed under the GNU General Public License v3.0 (see [LICENSE](LICENSE)).
-[SimpMusic-source-a4e7e23.zip](SimpMusic-source-a4e7e23.zip) is the complete source code this build was
-made from, including the changes above: the app at commit `a4e7e23` and its `core` module at `3c859e2`.
+[SimpMusic-source-cc5ab2e.zip](SimpMusic-source-cc5ab2e.zip) is the complete source code this build was
+made from, including the changes above: the app at commit `cc5ab2e` and its `core` module at `b1f8a69`.
 Build it with `./gradlew :androidApp:assembleOptimized` (an unsigned release-type APK, to sign with
 your own key) or `./gradlew :androidApp:assembleDebug` (Android SDK 37.2 and JDK 21 required).
