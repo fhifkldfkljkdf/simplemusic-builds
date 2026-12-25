@@ -9,7 +9,7 @@ problems with it to them.
 ## Download
 
 **[SimpMusic-dev-listen-together-arm64.apk](https://github.com/fhifkldfkljkdf/simplemusic-builds/raw/main/SimpMusic-dev-listen-together-arm64.apk)**
-(29.6 MB, for 64-bit Android phones)
+(30.9 MB, for 64-bit Android phones)
 
 1. Open the link on your phone. No GitHub account is needed.
 2. Open the downloaded file. The first time, Android asks you to allow installing apps from your browser.
@@ -26,6 +26,12 @@ a throwaway test key, not the SimpMusic developers' key.
 ## What is different in this build
 
 New in this update:
+
+- **Synced with upstream SimpMusic 2.9.0:** Pulled the latest changes from `maxrave-dev/SimpMusic` (`2.9.0`) and `core@1670c8c` (equalizer & tone effects improvements, secure DNS, offline-only mode, crossfade handover halo, text sizing, blocked content filtering, long-track resume, and bug fixes) while preserving all custom features, privacy defaults, and the official Monochrome Turnstile flow from `2.4.110`.
+- **Editorial Podcasts redesign:** Added an artwork-tinted **Continue listening** hero card, HTML-cleaned episode summaries, framed episode/show/suggestion cards with 48h new-episode indicators and `RSS`/`YouTube` badges, episode filters (**All** / **In progress** / **Unplayed**), a cleaner search & feed bar with inline clear and animated **+**, and redesigned show pages with a full-bleed artwork-tinted header, collapsing sticky top bar, and **Newest**/**Oldest** sort toggle.
+- **Polished Home screen:** Brought the 2-column quick-access grid with time-of-day greeting and seamless top artwork glow to all non-Apple-Music themes, added **Podcasts**, **Downloaded**, and **Liked** shortcut chips in the floating header strip, added active-track highlights to quick-access tiles, **Quick picks**, and numbered top-song lists, and unified section header styling.
+
+Earlier updates:
 
 - **Exact official Android Monochrome WebView setup:** Switched `ChallengeHost` back from the isolated `monochrome_challenge` profile (which dropped persistent browser cookies/trust on failure) to the stock default `WebView` at normal `alpha = 1f` moved offscreen while running, matching `monochrome-music/mobile` 1-to-1 with its `window.onTurnstile` + `MonoNative` bridge. Failures remain inline in the Sources sheet and Settings (no blocking popup).
 - **Quiet startup pre-warm:** Added `ensureSession(quiet = true)` (matching official `MainActivity.kt` and `core/src/session.rs`) so Monochrome silently prepares a session on launch when Hi-Fi Monochrome is enabled without showing failure messages or starting the 15-second cooldown if a launch check fails.
@@ -1049,7 +1055,7 @@ Playback:
 ## Source code
 
 SimpMusic is licensed under the GNU General Public License v3.0 (see [LICENSE](LICENSE)).
-[SimpMusic-source-cc5ab2e.zip](SimpMusic-source-cc5ab2e.zip) is the complete source code this build was
-made from, including the changes above: the app at commit `cc5ab2e` and its `core` module at `b1f8a69`.
+[SimpMusic-source-abad0b9.zip](SimpMusic-source-abad0b9.zip) is the complete source code this build was
+made from, including the changes above: the app at commit `abad0b9` and its `core` module at `ab0ff6a`.
 Build it with `./gradlew :androidApp:assembleOptimized` (an unsigned release-type APK, to sign with
 your own key) or `./gradlew :androidApp:assembleDebug` (Android SDK 37.2 and JDK 21 required).
