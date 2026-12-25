@@ -27,6 +27,12 @@ a throwaway test key, not the SimpMusic developers' key.
 
 New in this update:
 
+- **Matched the official Monochrome Turnstile hook:** Replaced the custom `window.turnstile` / `MutationObserver` / poller bridge with the exact `window.onTurnstile` + `MonoNative` hook from `monochrome-music/mobile`, removed `useWideViewPort` / `loadWithOverviewMode` / forced 5s reveal / 12s mid-challenge reload, kept the `300dp × 65dp` WebView in-viewport (`alpha = 0.011f` while running), and added a single 600ms retry on main-frame load errors.
+- **Inline failure status (no blocking overlay):** Removed the separate floating **Monochrome verification failed** card. The Sources sheet stays open on failure and displays the failure message with **Try again** directly on the Monochrome row, leaving all other sources clickable; Settings also shows failures inline.
+- **Isolated WebView profile cleanup:** Runs Turnstile inside its own `monochrome_challenge` WebView profile (when supported) and clears its cookies, WebStorage, and cache (or only `monochrome.st` / `challenges.cloudflare.com` origins as a fallback) after a failed check, without touching YouTube Music, Spotify, or Discord logins.
+
+Earlier updates:
+
 - **Fixed Monochrome verification timeouts:** Kept the compact `300dp × 65dp` Turnstile WebView inside the viewport (`View.VISIBLE`, hardware layer, near-transparent and touch-passthrough while running in the background) so Chromium does not throttle Turnstile's checks. Added a 2-second guard on `WebViewCompat.startUpWebView`, a fallback interactive card reveal (5s when forced, 10s automatic once mounted), a single auto-reload after 12s if the widget has not mounted, and a hardened bridge that handles string callbacks, `turnstile.render`/`execute`, iframe mount detection, and a 300ms response poller.
 - **Zero-gap pre-expiry session renewal:** Replaced the fixed 30-minute refresh cutoff with a dynamic margin (`ttl / 4`, clamped between 90s and 5m; 5m fallback when legacy `issuedAt` is missing). Active valid sessions are now returned immediately while renewal runs in the background, background failures preserve the current session with up to 3 automatic retries, and proactive timer plus foreground-return renewals keep the session ready while Hi-Fi Monochrome is enabled.
 - **Persisted authorization metadata:** `session.json` now stores `issuedAt` and keeps `{"authorized": true}` across expiry, and token exchanges use a 15-second connect/request timeout.
@@ -1038,7 +1044,7 @@ Playback:
 ## Source code
 
 SimpMusic is licensed under the GNU General Public License v3.0 (see [LICENSE](LICENSE)).
-[SimpMusic-source-fffa440.zip](SimpMusic-source-fffa440.zip) is the complete source code this build was
-made from, including the changes above: the app at commit `fffa440` and its `core` module at `3c859e2`.
+[SimpMusic-source-a4e7e23.zip](SimpMusic-source-a4e7e23.zip) is the complete source code this build was
+made from, including the changes above: the app at commit `a4e7e23` and its `core` module at `3c859e2`.
 Build it with `./gradlew :androidApp:assembleOptimized` (an unsigned release-type APK, to sign with
 your own key) or `./gradlew :androidApp:assembleDebug` (Android SDK 37.2 and JDK 21 required).
