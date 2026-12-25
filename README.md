@@ -27,6 +27,12 @@ a throwaway test key, not the SimpMusic developers' key.
 
 New in this update:
 
+- **Fixed Monochrome verification timeouts:** Kept the compact `300dp × 65dp` Turnstile WebView inside the viewport (`View.VISIBLE`, hardware layer, near-transparent and touch-passthrough while running in the background) so Chromium does not throttle Turnstile's checks. Added a 2-second guard on `WebViewCompat.startUpWebView`, a fallback interactive card reveal (5s when forced, 10s automatic once mounted), a single auto-reload after 12s if the widget has not mounted, and a hardened bridge that handles string callbacks, `turnstile.render`/`execute`, iframe mount detection, and a 300ms response poller.
+- **Zero-gap pre-expiry session renewal:** Replaced the fixed 30-minute refresh cutoff with a dynamic margin (`ttl / 4`, clamped between 90s and 5m; 5m fallback when legacy `issuedAt` is missing). Active valid sessions are now returned immediately while renewal runs in the background, background failures preserve the current session with up to 3 automatic retries, and proactive timer plus foreground-return renewals keep the session ready while Hi-Fi Monochrome is enabled.
+- **Persisted authorization metadata:** `session.json` now stores `issuedAt` and keeps `{"authorized": true}` across expiry, and token exchanges use a 15-second connect/request timeout.
+
+Earlier updates:
+
 - **Official Monochrome Turnstile challenge flow:** Replaced the legacy fullscreen `monochrome.st` WebView and `localStorage` polling with the official mobile session flow: sessions are stored in `session.json` (fresh until 30 minutes before expiry) and refreshed automatically through a compact `300dp × 65dp` `https://monochrome.st/challenge` WebView using `WebViewCompat` (`addDocumentStartJavaScript` + `addWebMessageListener`, restricted to `https://monochrome.st`).
 - **Offscreen-first verification:** Background Turnstile checks stay offscreen while running; a bottom prompt card slides into view only if interaction is required, or offers **Try again** / **Dismiss** if verification fails.
 - **Session-aware stream resolution:** Token exchanges hit `POST https://conductor.monochrome.st/session`, and missing or rejected sessions throw `SessionRequiredException` so playback refreshes the session once before falling back to another source.
@@ -1032,7 +1038,7 @@ Playback:
 ## Source code
 
 SimpMusic is licensed under the GNU General Public License v3.0 (see [LICENSE](LICENSE)).
-[SimpMusic-source-85d3319.zip](SimpMusic-source-85d3319.zip) is the complete source code this build was
-made from, including the changes above: the app at commit `85d3319` and its `core` module at `b81927f`.
+[SimpMusic-source-fffa440.zip](SimpMusic-source-fffa440.zip) is the complete source code this build was
+made from, including the changes above: the app at commit `fffa440` and its `core` module at `3c859e2`.
 Build it with `./gradlew :androidApp:assembleOptimized` (an unsigned release-type APK, to sign with
 your own key) or `./gradlew :androidApp:assembleDebug` (Android SDK 37.2 and JDK 21 required).
