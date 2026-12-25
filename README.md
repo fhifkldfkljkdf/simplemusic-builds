@@ -27,6 +27,10 @@ a throwaway test key, not the SimpMusic developers' key.
 
 New in this update:
 
+- **Fixed intermittent startup crash on app open:** Fixed a Kotlin initialization-order `NullPointerException` in `SharedViewModel.<init>` where collectors launched on `Dispatchers.Main.immediate` could fire synchronously during `MainActivity.onCreate` (when the playback service already held a restored track) and access `_lyricsVoteState` / other `MutableStateFlow` fields before their declarations below `init` had run. Moved all backing state flows and job fields above `init` in `SharedViewModel` and `BaseViewModel`.
+
+Earlier updates:
+
 - **Synced with upstream SimpMusic 2.9.0:** Pulled the latest changes from `maxrave-dev/SimpMusic` (`2.9.0`) and `core@1670c8c` (equalizer & tone effects improvements, secure DNS, offline-only mode, crossfade handover halo, text sizing, blocked content filtering, long-track resume, and bug fixes) while preserving all custom features, privacy defaults, and the official Monochrome Turnstile flow from `2.4.110`.
 - **Editorial Podcasts redesign:** Added an artwork-tinted **Continue listening** hero card, HTML-cleaned episode summaries, framed episode/show/suggestion cards with 48h new-episode indicators and `RSS`/`YouTube` badges, episode filters (**All** / **In progress** / **Unplayed**), a cleaner search & feed bar with inline clear and animated **+**, and redesigned show pages with a full-bleed artwork-tinted header, collapsing sticky top bar, and **Newest**/**Oldest** sort toggle.
 - **Polished Home screen:** Brought the 2-column quick-access grid with time-of-day greeting and seamless top artwork glow to all non-Apple-Music themes, added **Podcasts**, **Downloaded**, and **Liked** shortcut chips in the floating header strip, added active-track highlights to quick-access tiles, **Quick picks**, and numbered top-song lists, and unified section header styling.
@@ -1055,7 +1059,7 @@ Playback:
 ## Source code
 
 SimpMusic is licensed under the GNU General Public License v3.0 (see [LICENSE](LICENSE)).
-[SimpMusic-source-abad0b9.zip](SimpMusic-source-abad0b9.zip) is the complete source code this build was
-made from, including the changes above: the app at commit `abad0b9` and its `core` module at `ab0ff6a`.
+[SimpMusic-source-db50797.zip](SimpMusic-source-db50797.zip) is the complete source code this build was
+made from, including the changes above: the app at commit `db50797` and its `core` module at `ab0ff6a`.
 Build it with `./gradlew :androidApp:assembleOptimized` (an unsigned release-type APK, to sign with
 your own key) or `./gradlew :androidApp:assembleDebug` (Android SDK 37.2 and JDK 21 required).
