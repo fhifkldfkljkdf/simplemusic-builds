@@ -27,6 +27,11 @@ a throwaway test key, not the SimpMusic developers' key.
 
 New in this update:
 
+- **All song menu options visible at once:** Removed the **More options / Less options** collapse button from the song action menu so every option (Quick actions, Queue & Navigate, Playback, Lyrics, **Share as image**, **Block**, **Less like this**, **Dislike on YouTube**, and **Radio/Mix**) is immediately visible in compact rows grouped under clean section headers.
+- **Modern programmer pixel-rounded styling (Retro Pixel):** Added true whole-pixel Bresenham stair-stepped rounded corners and matching pixel borders (`PixelStairRoundedShape` / `pixelRoundedFrame`) on the bottom sheet, song header card, artwork, and every keycap tile (bypassing smooth Liquid Glass curves under Retro Pixel), with subtle inner top keycap bevels, hard 1-pixel offset shadows, a segmented pixel drag grip, `// SECTION` monospace headers with pixel-dotted horizontal rules, `Space Mono` labels, and square pixel LED status indicators on active toggles.
+
+Earlier updates:
+
 - **Compact song menu bottom sheet:** Redesigned the song action menu into a compact, scannable tile layout instead of a long scrolling list — a 4-button top action bar (**Like**, **Download** with live progress & size, **Playlist**, **Share**), a compact **Play next / Queue / Radio** strip (or 2-column queue reorder grid in the queue), **Artists / Album** side by side (hiding the disabled **No album** row), **Sleep Timer / Speed & pitch** on Now Playing, and a collapsible **More options** drawer for lyrics tools, **Share as image**, **Block**, **Less like this**, **Dislike on YouTube**, and **Radio/Mix**. Follows every active custom theme (including Retro Pixel frames & stepped corners, Neo-Brutalism, Swiss, and Liquid Glass).
 
 Earlier updates:
@@ -1069,7 +1074,7 @@ Playback:
 ## Source code
 
 SimpMusic is licensed under the GNU General Public License v3.0 (see [LICENSE](LICENSE)).
-[SimpMusic-source-e120553.zip](SimpMusic-source-e120553.zip) is the complete source code this build was
-made from, including the changes above: the app at commit `e120553` and its `core` module at `cffc1f4`.
+[SimpMusic-source-219c809.zip](SimpMusic-source-219c809.zip) is the complete source code this build was
+made from, including the changes above: the app at commit `219c809` and its `core` module at `cffc1f4`.
 Build it with `./gradlew :androidApp:assembleOptimized` (an unsigned release-type APK, to sign with
 your own key) or `./gradlew :androidApp:assembleDebug` (Android SDK 37.2 and JDK 21 required).
