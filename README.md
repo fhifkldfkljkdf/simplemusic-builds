@@ -27,6 +27,10 @@ a throwaway test key, not the SimpMusic developers' key.
 
 New in this update:
 
+- **Compact song menu bottom sheet:** Redesigned the song action menu into a compact, scannable tile layout instead of a long scrolling list — a 4-button top action bar (**Like**, **Download** with live progress & size, **Playlist**, **Share**), a compact **Play next / Queue / Radio** strip (or 2-column queue reorder grid in the queue), **Artists / Album** side by side (hiding the disabled **No album** row), **Sleep Timer / Speed & pitch** on Now Playing, and a collapsible **More options** drawer for lyrics tools, **Share as image**, **Block**, **Less like this**, **Dislike on YouTube**, and **Radio/Mix**. Follows every active custom theme (including Retro Pixel frames & stepped corners, Neo-Brutalism, Swiss, and Liquid Glass).
+
+Earlier updates:
+
 - **Cleaner Home top bar:** Removed the **Podcasts**, **Downloaded**, and **Liked** shortcut chips from the top header strip on Home (leaving just **All** and **Mood**).
 - **Theme-native Podcasts (Retro Pixel & all custom themes):** Updated the Podcasts tab and show pages to follow the active theme — stepped pixel corners (`LocalAppShapes`), notched `pixelFrame` borders and drop shadows with terminal corner ticks, blocky `RetroSegmentedTrack` episode progress bars, themed `Chip` filters, `retroScanlines` headers, crisp `snap()` transitions, and theme-scaled display typography (plus `brutalFrame` for Neo-Brutalism and flat/hairline treatments for Swiss, AMOLED, and Spotify).
 - **More resilient overnight Monochrome auto-renewal:** Hardened `MonochromeSession` so sessions that expire overnight cleanly expire stale tokens on foreground return and run background renewal quietly with automatic retries on transient wake-up failures (without stranding the UI on a manual **Try again** state when Cloudflare grants a non-interactive pass; interactive Cloudflare Turnstile challenges still appear whenever required).
@@ -1065,7 +1069,7 @@ Playback:
 ## Source code
 
 SimpMusic is licensed under the GNU General Public License v3.0 (see [LICENSE](LICENSE)).
-[SimpMusic-source-8862504.zip](SimpMusic-source-8862504.zip) is the complete source code this build was
-made from, including the changes above: the app at commit `8862504` and its `core` module at `cffc1f4`.
+[SimpMusic-source-e120553.zip](SimpMusic-source-e120553.zip) is the complete source code this build was
+made from, including the changes above: the app at commit `e120553` and its `core` module at `cffc1f4`.
 Build it with `./gradlew :androidApp:assembleOptimized` (an unsigned release-type APK, to sign with
 your own key) or `./gradlew :androidApp:assembleDebug` (Android SDK 37.2 and JDK 21 required).
