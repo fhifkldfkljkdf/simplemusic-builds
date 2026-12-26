@@ -27,6 +27,11 @@ a throwaway test key, not the SimpMusic developers' key.
 
 New in this update:
 
+- **Full-width Radio button in the song menu:** The **Radio** button (opening the live radio queue) now takes its own dedicated full-width row with a trailing arrow, while **Play next**, **Queue** (when available), and **Start radio** sit cleanly above it.
+- **Automatic update checks when opening the app:** The app now checks for updates automatically whenever you open or return to it (not only on cold process startup), plus every 30 minutes while open in the foreground (with a 5-minute cooldown after a successful check, and automatic retry on next open if offline). Also discards stale cached APKs from older releases when a newer version is published and ensures manual **Check for update** taps in Settings always display available updates.
+
+Earlier updates:
+
 - **Cleaner song menu & Radio queue shortcut:** Removed the `//` section labels from the song menu so only clean button rows appear, hid the **Queue** (`Add to queue`) button whenever it is disabled (e.g. during a radio or endless queue), and wired **Radio** to open the live radio queue sheet alongside a separate **Start radio** button.
 - **Refined Retro Pixel programmer theme:** Upgraded the entire Retro Pixel theme with a sleeker obsidian-navy IDE color ramp (`#0A0E17`–`#232D45`), brighter emerald-mint / sky-cyan / coral-rose syntax accents, softer slate borders (`#2E3A54`), unified Bresenham pixel-rounded corners and frames (`PixelStairRoundedShape` / `pixelRoundedFrame`) across all cards, chips, bottom navigation bar, search button, and MiniPlayer, and disabled smooth Liquid Glass refraction on the nav bar and MiniPlayer when Retro Pixel is selected.
 
@@ -1079,7 +1084,7 @@ Playback:
 ## Source code
 
 SimpMusic is licensed under the GNU General Public License v3.0 (see [LICENSE](LICENSE)).
-[SimpMusic-source-9f585fb.zip](SimpMusic-source-9f585fb.zip) is the complete source code this build was
-made from, including the changes above: the app at commit `9f585fb` and its `core` module at `cffc1f4`.
+[SimpMusic-source-7c46bd3.zip](SimpMusic-source-7c46bd3.zip) is the complete source code this build was
+made from, including the changes above: the app at commit `7c46bd3` and its `core` module at `cffc1f4`.
 Build it with `./gradlew :androidApp:assembleOptimized` (an unsigned release-type APK, to sign with
 your own key) or `./gradlew :androidApp:assembleDebug` (Android SDK 37.2 and JDK 21 required).
