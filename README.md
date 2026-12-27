@@ -27,6 +27,11 @@ a throwaway test key, not the SimpMusic developers' key.
 
 New in this update:
 
+- **Secure Cloudflare Worker Jukebox session broker + automatic local key fallback:** Added a deployable Cloudflare Worker (`workers/jukebox-session/`) that keeps your Jukebox API key strictly server-side inside Cloudflare Worker secrets and signs session requests with HMAC-SHA256 + timestamp/nonce replay protection (zero key leakage, `Cache-Control: no-store`, single-flight 12h session caching, and per-IP rate limiting). SimpMusic uses your Cloudflare Worker first and automatically falls back to your locally configured Jukebox API key whenever the Worker endpoint is down or unreachable, then switches back to the Worker on the next renewal.
+- **Automatic & one-tap refresh for old YouTube covers on saved/cached songs:** Old favorites, downloaded tracks, and cached songs still holding 16:9 YouTube (`i.ytimg.com`) thumbnails now automatically upgrade to crisp square covers on startup, live on play (and existing square covers are protected from ever being overwritten back to YouTube thumbnails), plus a one-tap **Refresh old album covers** button in **Settings → Playback → Jukebox album covers & metadata**.
+
+Earlier updates:
+
 - **Fixed radio covers, video recommendations, and Monochrome misses:** Defaulted **Play audio version instead of MV in radio** to on, re-seeded video-origin radios from the song's official studio track (`ATV`) so recommendations stay in YouTube Music's song graph with crisp square album covers instead of 16:9 YouTube thumbnails, and preserved square artwork on the playing track when starting a radio.
 - **Much better Monochrome track matching:** Cleaned YouTube channel suffixes (`- Topic`, `VEVO`, `Official`), normalized accents/diacritics and leading `The`, handled `"Artist - Title (Official Video)"` uploads (including third-party channels), raised catalog search/probe depth (`limit = 20`, up to 5 probes with fallback queries and 12 s studio-catalog length tolerance), and stopped caching 30-minute misses when Monochrome only needed verification.
 - **Added Jukebox as a preferred adaptive Hi-Fi & metadata source:** Integrated [Jukebox](https://jukebox.work/) (`https://api.jukebox.work`) as the preferred Hi-Fi playback source with adaptive quality (lossless FLAC on Wi-Fi/fast connections, stepping down automatically to `high` or `low` on weak mobile data so playback doesn't stall), stable aggressive caching (`2 MiB` upcoming prefetch), mandatory playback link reports, and private on-device API key / session storage (Settings → Playback → Hi-Fi sound → **Jukebox**, or directly from the Sources sheet). Also uses Jukebox's public catalog (no API key needed) to replace ugly 16:9 YouTube thumbnails with square album covers and fill missing album metadata.
@@ -1090,7 +1095,7 @@ Playback:
 ## Source code
 
 SimpMusic is licensed under the GNU General Public License v3.0 (see [LICENSE](LICENSE)).
-[SimpMusic-source-15bb4e6.zip](SimpMusic-source-15bb4e6.zip) is the complete source code this build was
-made from, including the changes above: the app at commit `15bb4e6` and its `core` module at `3986481`.
+[SimpMusic-source-f48da0b.zip](SimpMusic-source-f48da0b.zip) is the complete source code this build was
+made from, including the changes above: the app at commit `f48da0b` and its `core` module at `5e1d2df`.
 Build it with `./gradlew :androidApp:assembleOptimized` (an unsigned release-type APK, to sign with
 your own key) or `./gradlew :androidApp:assembleDebug` (Android SDK 37.2 and JDK 21 required).
