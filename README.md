@@ -9,7 +9,7 @@ problems with it to them.
 ## Download
 
 **[SimpMusic-dev-listen-together-arm64.apk](https://github.com/fhifkldfkljkdf/simplemusic-builds/raw/main/SimpMusic-dev-listen-together-arm64.apk)**
-(30.9 MB, for 64-bit Android phones)
+(31.0 MB, for 64-bit Android phones)
 
 1. Open the link on your phone. No GitHub account is needed.
 2. Open the downloaded file. The first time, Android asks you to allow installing apps from your browser.
@@ -26,6 +26,12 @@ a throwaway test key, not the SimpMusic developers' key.
 ## What is different in this build
 
 New in this update:
+
+- **Fixed radio covers, video recommendations, and Monochrome misses:** Defaulted **Play audio version instead of MV in radio** to on, re-seeded video-origin radios from the song's official studio track (`ATV`) so recommendations stay in YouTube Music's song graph with crisp square album covers instead of 16:9 YouTube thumbnails, and preserved square artwork on the playing track when starting a radio.
+- **Much better Monochrome track matching:** Cleaned YouTube channel suffixes (`- Topic`, `VEVO`, `Official`), normalized accents/diacritics and leading `The`, handled `"Artist - Title (Official Video)"` uploads (including third-party channels), raised catalog search/probe depth (`limit = 20`, up to 5 probes with fallback queries and 12 s studio-catalog length tolerance), and stopped caching 30-minute misses when Monochrome only needed verification.
+- **Added Jukebox as a preferred adaptive Hi-Fi & metadata source:** Integrated [Jukebox](https://jukebox.work/) (`https://api.jukebox.work`) as the preferred Hi-Fi playback source with adaptive quality (lossless FLAC on Wi-Fi/fast connections, stepping down automatically to `high` or `low` on weak mobile data so playback doesn't stall), stable aggressive caching (`2 MiB` upcoming prefetch), mandatory playback link reports, and private on-device API key / session storage (Settings → Playback → Hi-Fi sound → **Jukebox**, or directly from the Sources sheet). Also uses Jukebox's public catalog (no API key needed) to replace ugly 16:9 YouTube thumbnails with square album covers and fill missing album metadata.
+
+Earlier updates:
 
 - **Full-width Radio button in the song menu:** The **Radio** button (opening the live radio queue) now takes its own dedicated full-width row with a trailing arrow, while **Play next**, **Queue** (when available), and **Start radio** sit cleanly above it.
 - **Automatic update checks when opening the app:** The app now checks for updates automatically whenever you open or return to it (not only on cold process startup), plus every 30 minutes while open in the foreground (with a 5-minute cooldown after a successful check, and automatic retry on next open if offline). Also discards stale cached APKs from older releases when a newer version is published and ensures manual **Check for update** taps in Settings always display available updates.
@@ -1084,7 +1090,7 @@ Playback:
 ## Source code
 
 SimpMusic is licensed under the GNU General Public License v3.0 (see [LICENSE](LICENSE)).
-[SimpMusic-source-7c46bd3.zip](SimpMusic-source-7c46bd3.zip) is the complete source code this build was
-made from, including the changes above: the app at commit `7c46bd3` and its `core` module at `cffc1f4`.
+[SimpMusic-source-15bb4e6.zip](SimpMusic-source-15bb4e6.zip) is the complete source code this build was
+made from, including the changes above: the app at commit `15bb4e6` and its `core` module at `3986481`.
 Build it with `./gradlew :androidApp:assembleOptimized` (an unsigned release-type APK, to sign with
 your own key) or `./gradlew :androidApp:assembleDebug` (Android SDK 37.2 and JDK 21 required).
