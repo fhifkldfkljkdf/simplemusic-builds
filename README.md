@@ -27,6 +27,12 @@ a throwaway test key, not the SimpMusic developers' key.
 
 New in this update:
 
+- **Fixed rare silent playback on Monochrome Hi-Res FLACs:** Fixed a Media3 `AudioProcessingPipeline` bug where `CrossfadeFilterAudioProcessor` and `SleepFadeAudioProcessor` reported `isActive = true` while returning `AudioFormat.NOT_SET` for 24-bit/32-bit/float Hi-Res FLAC streams, leaving some Monochrome TIDAL Master tracks silent. Added full 24-bit/32-bit/float support to `SleepFadeAudioProcessor` and `AnalysisTap`/`TappingAudioSink` (so seamless mid-song Hi-Res switching works too) and clamped handover volume to prevent accidental mutes.
+- **Fixed Monochrome track finding, stream protocol, and source selection:** Aligned `Monochrome` with the official `monochrome-music/mobile` stream protocol (`lossless → high → low` quality ladder on 404, single automatic 401 session refresh retry, `429 Retry-After`, `&failed={rid}` broken-grant retries, `/v2/report/{rid}`, server `exp` expiry, `/a/...` and `/v2/media?u=...` session auth matching, and FLAC/MP4/MP3/OGG probes). Fixed `RecordingMatcher` and `FlacIdentity` rejecting `"(Radio Edit)"` / `"(Single Edit)"` tracks, studio album names like `"After Hours"` / `"Piano Man"`, and YouTube `"Artist - Title"` uploads; invalidated stale pre-fix misses; gave Monochrome a 3s preference window over archive.org; kept Monochrome selectable in the Sources sheet when another Hi-Fi source won; and triggered immediate mid-song upgrades when Monochrome connects after playback starts.
+- **Removed redundant Media quality section in Settings:** Removed the upstream `2.9.0` **Media quality** screen and Settings entry (since adaptive Hi-Fi media sources manage quality automatically), stopped reading orphaned mobile-quality overrides, and kept full-resolution artwork always enabled.
+
+Earlier updates:
+
 - **Secure Cloudflare Worker Jukebox session broker + automatic local key fallback:** Added a deployable Cloudflare Worker (`workers/jukebox-session/`) that keeps your Jukebox API key strictly server-side inside Cloudflare Worker secrets and signs session requests with HMAC-SHA256 + timestamp/nonce replay protection (zero key leakage, `Cache-Control: no-store`, single-flight 12h session caching, and per-IP rate limiting). SimpMusic uses your Cloudflare Worker first and automatically falls back to your locally configured Jukebox API key whenever the Worker endpoint is down or unreachable, then switches back to the Worker on the next renewal.
 - **Automatic & one-tap refresh for old YouTube covers on saved/cached songs:** Old favorites, downloaded tracks, and cached songs still holding 16:9 YouTube (`i.ytimg.com`) thumbnails now automatically upgrade to crisp square covers on startup, live on play (and existing square covers are protected from ever being overwritten back to YouTube thumbnails), plus a one-tap **Refresh old album covers** button in **Settings → Playback → Jukebox album covers & metadata**.
 
@@ -1095,7 +1101,7 @@ Playback:
 ## Source code
 
 SimpMusic is licensed under the GNU General Public License v3.0 (see [LICENSE](LICENSE)).
-[SimpMusic-source-f48da0b.zip](SimpMusic-source-f48da0b.zip) is the complete source code this build was
-made from, including the changes above: the app at commit `f48da0b` and its `core` module at `5e1d2df`.
+[SimpMusic-source-fca0d54.zip](SimpMusic-source-fca0d54.zip) is the complete source code this build was
+made from, including the changes above: the app at commit `fca0d54` and its `core` module at `87a046f`.
 Build it with `./gradlew :androidApp:assembleOptimized` (an unsigned release-type APK, to sign with
 your own key) or `./gradlew :androidApp:assembleDebug` (Android SDK 37.2 and JDK 21 required).
