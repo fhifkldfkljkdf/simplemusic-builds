@@ -27,6 +27,12 @@ a throwaway test key, not the SimpMusic developers' key.
 
 New in this update:
 
+- **Much faster source switching:** Manual picks in the Sources sheet now pre-buffer muted on a second player while your music keeps playing uninterrupted, reuse the already-resolved stream with zero duplicate network lookups, and hand over via a crisp 120 ms equal-power crossfade (~0.4–1.5 s instead of 15–40 s) while cleanly resetting timeline offset and loudness matching. Automatic Hi-Fi upgrades also run 3–4× faster (5.5 s / 2-window fast alignment pass with 8 s reference, ±20% muted nudge speed, 4 s buffer threshold, and upgrades enabled on shorter songs too), and already-known fast Hi-Fi CDNs (Jukebox / Monochrome) start directly on Hi-Fi from 0:00.
+- **Always prefers Hi-Fi when the network can sustain it + source selection bug fixes:** Defaulted **Hi-Fi sound** on out of the box, tuned Android bandwidth thresholds so normal Wi-Fi (≥ 1.8 Mbps) and 4G/5G (≥ 2.5 Mbps) stream lossless FLAC while moderate connections adapt smoothly to 320 kbps `high` (Jukebox / Monochrome) and weak links avoid stuttering. Fixed per-source discovery tracking so switching between Jukebox, Monochrome, and Internet Archive never erases earlier sources to "Not found", added direct Internet Archive switching, prevented FLAC/AAC disk-cache collisions on Monochrome via tier-keyed cache keys, stabilized Sources sheet ordering, and guarded `x:` track IDs during renewals.
+- **Cleaner Settings:** Hid the **Help & feedback** section (Discord, GitHub issues, Reddit) in Settings.
+
+Earlier updates:
+
 - **Fixed rare silent playback on Monochrome Hi-Res FLACs:** Fixed a Media3 `AudioProcessingPipeline` bug where `CrossfadeFilterAudioProcessor` and `SleepFadeAudioProcessor` reported `isActive = true` while returning `AudioFormat.NOT_SET` for 24-bit/32-bit/float Hi-Res FLAC streams, leaving some Monochrome TIDAL Master tracks silent. Added full 24-bit/32-bit/float support to `SleepFadeAudioProcessor` and `AnalysisTap`/`TappingAudioSink` (so seamless mid-song Hi-Res switching works too) and clamped handover volume to prevent accidental mutes.
 - **Fixed Monochrome track finding, stream protocol, and source selection:** Aligned `Monochrome` with the official `monochrome-music/mobile` stream protocol (`lossless → high → low` quality ladder on 404, single automatic 401 session refresh retry, `429 Retry-After`, `&failed={rid}` broken-grant retries, `/v2/report/{rid}`, server `exp` expiry, `/a/...` and `/v2/media?u=...` session auth matching, and FLAC/MP4/MP3/OGG probes). Fixed `RecordingMatcher` and `FlacIdentity` rejecting `"(Radio Edit)"` / `"(Single Edit)"` tracks, studio album names like `"After Hours"` / `"Piano Man"`, and YouTube `"Artist - Title"` uploads; invalidated stale pre-fix misses; gave Monochrome a 3s preference window over archive.org; kept Monochrome selectable in the Sources sheet when another Hi-Fi source won; and triggered immediate mid-song upgrades when Monochrome connects after playback starts.
 - **Removed redundant Media quality section in Settings:** Removed the upstream `2.9.0` **Media quality** screen and Settings entry (since adaptive Hi-Fi media sources manage quality automatically), stopped reading orphaned mobile-quality overrides, and kept full-resolution artwork always enabled.
@@ -1101,7 +1107,7 @@ Playback:
 ## Source code
 
 SimpMusic is licensed under the GNU General Public License v3.0 (see [LICENSE](LICENSE)).
-[SimpMusic-source-fca0d54.zip](SimpMusic-source-fca0d54.zip) is the complete source code this build was
-made from, including the changes above: the app at commit `fca0d54` and its `core` module at `87a046f`.
+[SimpMusic-source-ff3fa9d.zip](SimpMusic-source-ff3fa9d.zip) is the complete source code this build was
+made from, including the changes above: the app at commit `ff3fa9d` and its `core` module at `d17c8cf`.
 Build it with `./gradlew :androidApp:assembleOptimized` (an unsigned release-type APK, to sign with
 your own key) or `./gradlew :androidApp:assembleDebug` (Android SDK 37.2 and JDK 21 required).
