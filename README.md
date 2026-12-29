@@ -27,6 +27,13 @@ a throwaway test key, not the SimpMusic developers' key.
 
 New in this update:
 
+- **More resilient, faster Monochrome Hi-Fi playback:**
+  - **Transparent in-place CDN mirror rotation:** When a Monochrome (or Jukebox) mirror link expires after pausing, fails on a range seek, or returns HTTP 403/404/410/429/5xx, `PinnedResolvingDataSource` reports the broken grant and rotates to a healthy conductor mirror via `&failed={rid}` right inside `open()` (~200 ms, zero 7-second stall and zero unnecessary fallback to YouTube). Added a mid-stream mirror-rotation retry in `CrossfadeExoPlayerAdapter` and forced Turnstile session refresh on auth errors too.
+  - **OGG/Opus decoding support:** Added `OggExtractor` to Media3's extractor factory so Monochrome/Jukebox OGG/Opus fallback streams decode cleanly without container errors.
+  - **Faster starts & embedded-cover-aware Hi-Fi prefetch:** Parsed exact FLAC `audioOffset` past embedded high-res album art, fixed `UpcomingPrefetch` to check actual Monochrome/Jukebox cache keys (never skipping Monochrome prefetch when YouTube was cached or wasting data re-fetching already-cached openings), added 10-minute catalog search caching, faster probe failover timeouts (4 s / 6 s) with `Accept-Encoding: identity`, non-blocking `ok = true` telemetry (~150–350 ms faster track start), and proactive background session refresh nudges while streaming.
+
+Earlier updates:
+
 - **Much faster source switching:** Manual picks in the Sources sheet now pre-buffer muted on a second player while your music keeps playing uninterrupted, reuse the already-resolved stream with zero duplicate network lookups, and hand over via a crisp 120 ms equal-power crossfade (~0.4–1.5 s instead of 15–40 s) while cleanly resetting timeline offset and loudness matching. Automatic Hi-Fi upgrades also run 3–4× faster (5.5 s / 2-window fast alignment pass with 8 s reference, ±20% muted nudge speed, 4 s buffer threshold, and upgrades enabled on shorter songs too), and already-known fast Hi-Fi CDNs (Jukebox / Monochrome) start directly on Hi-Fi from 0:00.
 - **Always prefers Hi-Fi when the network can sustain it + source selection bug fixes:** Defaulted **Hi-Fi sound** on out of the box, tuned Android bandwidth thresholds so normal Wi-Fi (≥ 1.8 Mbps) and 4G/5G (≥ 2.5 Mbps) stream lossless FLAC while moderate connections adapt smoothly to 320 kbps `high` (Jukebox / Monochrome) and weak links avoid stuttering. Fixed per-source discovery tracking so switching between Jukebox, Monochrome, and Internet Archive never erases earlier sources to "Not found", added direct Internet Archive switching, prevented FLAC/AAC disk-cache collisions on Monochrome via tier-keyed cache keys, stabilized Sources sheet ordering, and guarded `x:` track IDs during renewals.
 - **Cleaner Settings:** Hid the **Help & feedback** section (Discord, GitHub issues, Reddit) in Settings.
@@ -1107,7 +1114,7 @@ Playback:
 ## Source code
 
 SimpMusic is licensed under the GNU General Public License v3.0 (see [LICENSE](LICENSE)).
-[SimpMusic-source-ff3fa9d.zip](SimpMusic-source-ff3fa9d.zip) is the complete source code this build was
-made from, including the changes above: the app at commit `ff3fa9d` and its `core` module at `d17c8cf`.
+[SimpMusic-source-573a6b5.zip](SimpMusic-source-573a6b5.zip) is the complete source code this build was
+made from, including the changes above: the app at commit `573a6b5` and its `core` module at `4e8f6d8`.
 Build it with `./gradlew :androidApp:assembleOptimized` (an unsigned release-type APK, to sign with
 your own key) or `./gradlew :androidApp:assembleDebug` (Android SDK 37.2 and JDK 21 required).
