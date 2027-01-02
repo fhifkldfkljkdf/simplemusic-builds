@@ -9,7 +9,7 @@ problems with it to them.
 ## Download
 
 **[SimpMusic-dev-listen-together-arm64.apk](https://github.com/fhifkldfkljkdf/simplemusic-builds/raw/main/SimpMusic-dev-listen-together-arm64.apk)**
-(31.0 MB, for 64-bit Android phones)
+(31.8 MB, for 64-bit Android phones)
 
 1. Open the link on your phone. No GitHub account is needed.
 2. Open the downloaded file. The first time, Android asks you to allow installing apps from your browser.
@@ -26,6 +26,19 @@ a throwaway test key, not the SimpMusic developers' key.
 ## What is different in this build
 
 New in this update:
+
+- **Spectrima (`spectrima.org`) Hi-Fi source & Monochrome HTTP 523 fix:**
+  - Added [Spectrima](https://spectrima.org/) (`https://api.spectrima.org/api`) as the primary adaptive lossless Hi-Fi source (`lossless → high → low` quality ladder, FLAC/MP4/MP3/OGG verification, `&failed={rid}` broken-grant mirror rotation, and Settings → Playback → Hi-Fi sound toggle).
+  - Updated Monochrome from the retired `conductor.monochrome.st` host to `api.jukebox.work` with automatic failover to Spectrima whenever `api.jukebox.work` returns HTTP 523/5xx or is unreachable, and added fast 4 s connect timeout / 2-minute backoff on Jukebox so an offline Jukebox server never slows down song startup.
+- **Multi-source metadata & crisp square covers:**
+  - Replaced single-source Jukebox catalog lookups with a 4-source cascading metadata & square cover pipeline (**Spectrima → Jukebox → Deezer → iTunes**, falling back to YouTube Music official songs), plus automatic rewriting of offline `api.jukebox.work` cover URLs through Spectrima's `/api/media/image` proxy (including repairing previously cached broken Jukebox covers).
+- **Monochrome verification overlay over Now Playing & Sources menu improvements:**
+  - Reparented the live verification WebView into a top-level bottom dialog when Cloudflare requests interactive verification so it appears directly over Now Playing without having to return to Home or reloading the check, and enabled standard mobile-browser WebView persistence (first-party & third-party cookies with flush, `WebChromeClient`, proper viewport, and fast main-frame error handling).
+  - Removed the **"Powered by Jukebox"** footer from the Sources selection sheet and added measured **latency / delay** (`ms` / `s`) next to quality and status on every source row.
+- **Upstream SimpMusic 3.0.0 sync (preserving all custom sources & UI):**
+  - Merged upstream SimpMusic `3.0.0` (redesigned Queue sheet with row-based editing, Speed Dial pinning, Wear OS companion actions, Cast AAC streams, and updated libraries) while keeping this build's custom multi-source Hi-Fi playback, Sources menu, compact song menu, and themes intact and ignoring upstream's YouTube-only song-source / Media quality & Help/promo dialogs.
+
+Earlier updates:
 
 - **More resilient, faster Monochrome Hi-Fi playback:**
   - **Transparent in-place CDN mirror rotation:** When a Monochrome (or Jukebox) mirror link expires after pausing, fails on a range seek, or returns HTTP 403/404/410/429/5xx, `PinnedResolvingDataSource` reports the broken grant and rotates to a healthy conductor mirror via `&failed={rid}` right inside `open()` (~200 ms, zero 7-second stall and zero unnecessary fallback to YouTube). Added a mid-stream mirror-rotation retry in `CrossfadeExoPlayerAdapter` and forced Turnstile session refresh on auth errors too.
@@ -1114,7 +1127,7 @@ Playback:
 ## Source code
 
 SimpMusic is licensed under the GNU General Public License v3.0 (see [LICENSE](LICENSE)).
-[SimpMusic-source-573a6b5.zip](SimpMusic-source-573a6b5.zip) is the complete source code this build was
-made from, including the changes above: the app at commit `573a6b5` and its `core` module at `4e8f6d8`.
+[SimpMusic-source-d0f532e.zip](SimpMusic-source-d0f532e.zip) is the complete source code this build was
+made from, including the changes above: the app at commit `d0f532e` and its `core` module at `82af307`.
 Build it with `./gradlew :androidApp:assembleOptimized` (an unsigned release-type APK, to sign with
 your own key) or `./gradlew :androidApp:assembleDebug` (Android SDK 37.2 and JDK 21 required).
